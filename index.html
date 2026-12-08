@@ -18,7 +18,7 @@
     <meta name="twitter:title" content="Polaris" />
     <meta name="twitter:description" content="一个能和 AI 对话，也会陪你一起长出样子的房间。" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Polaris" />
     <script>
       (() => {
@@ -150,7 +150,22 @@
     <link rel="icon" href="/icons/polaris-icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>Polaris</title>
-  </head>
+            <style id="polaris-standalone-topgap">
+      /* 主屏幕（standalone，iOS）：
+         1) 顶部贴状态栏太紧 —— #root 加 8px 呼吸；
+         2) 底部露一条缝 —— 把壳子撑满可视区。
+         注意用 dvh 不是 vh：这个环境下 CSS 的 100vh 是整屏 844，
+         而可视区只有 797（状态栏扣掉 47），用 vh 会把底部导航顶出屏幕。 */
+      @media (display-mode: standalone) {
+        :root { --app-height: 100vh !important; --app-shell-height: 100vh !important; }
+        html, body, #root { height: 100vh !important; min-height: 100vh !important; }
+        @supports (height: 100dvh) {
+          :root { --app-height: 100dvh !important; --app-shell-height: 100dvh !important; }
+          html, body, #root { height: 100dvh !important; min-height: 100dvh !important; }
+        }
+        #root { padding-top: 8px; }
+      }
+    </style>  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
